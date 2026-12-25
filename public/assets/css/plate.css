@@ -1,0 +1,98 @@
+/* ===== Iranian License Plate Display ===== */
+
+/* Container */
+.plate-box {
+    display: inline-flex;
+    align-items: stretch;
+    direction: ltr;
+    border: 2px solid #1e293b;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    font-family: 'Tahoma', 'Arial', sans-serif;
+    line-height: 1;
+    user-select: none;
+}
+
+/* Each section */
+.plate-box .plate-seg {
+    display: table-cell;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    color: #1e293b;
+    background: #fff;
+    border-left: 2px solid #1e293b;
+}
+
+.plate-box .plate-seg:first-child {
+    border-left: none;
+}
+
+/* Size variants */
+.plate-box.plate-sm .plate-seg {
+    padding: 4px 6px;
+    font-size: 0.75rem;
+    min-width: 22px;
+    min-height: 26px;
+}
+
+.plate-box.plate-md .plate-seg {
+    padding: 6px 10px;
+    font-size: 1rem;
+    min-width: 30px;
+    min-height: 36px;
+}
+
+.plate-box.plate-lg .plate-seg {
+    padding: 10px 16px;
+    font-size: 1.4rem;
+    min-width: 44px;
+    min-height: 52px;
+}
+
+.plate-box.plate-xl .plate-seg {
+    padding: 14px 20px;
+    font-size: 1.8rem;
+    min-width: 56px;
+    min-height: 64px;
+}
+
+/* Digit segments - narrower */
+.plate-box .plate-seg.digits {
+    letter-spacing: 2px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Letter segment - slightly different style */
+.plate-box .plate-seg.letter {
+    background: #1e293b;
+    color: #fff;
+    min-width: 36px;
+    font-size: 1.1em;
+}
+
+.plate-box.plate-sm .plate-seg.letter { min-width: 26px; }
+.plate-box.plate-lg .plate-seg.letter { min-width: 50px; }
+.plate-box.plate-xl .plate-seg.letter { min-width: 64px; }
+
+/* Area code segment (rightmost) */
+.plate-box .plate-seg.area {
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 0.85em;
+}
+
+/* Inline text fallback */
+.plate-text {
+    direction: ltr;
+    font-weight: 700;
+    font-family: 'Tahoma', 'Arial', sans-serif;
+    letter-spacing: 1px;
+}
+
+/* Print */
+@media print {
+    .plate-box { box-shadow: none; border-width: 2px; }
+}

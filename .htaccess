@@ -1,0 +1,14 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # The web server should ideally point at /public. If the project root is exposed,
+    # block direct access to internals and data/log files from the web.
+    RewriteRule ^(?:android|controllers|docs|includes|lib|sql|tests)(?:/|$) - [F,L]
+    RewriteRule ^(?:bot\.log|run_bot(?:_loop)?\.(?:bat|sh))$ - [F,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+</IfModule>
